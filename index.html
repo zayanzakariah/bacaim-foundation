@@ -1,0 +1,955 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sporting Club Baçaim Foundation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@200;300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; font-size:16px; }
+
+:root {
+  --bg:      #FAFAFA;
+  --white:   #FFFFFF;
+  --ink:     #0D0D0D;
+  --muted:   #888;
+  --rule:    #E5E5E5;
+  --maroon:  #6B1515;
+  --maroon2: #8a1c1c;
+  --gold:    #B8922A;
+}
+
+body {
+  font-family:'Sora', sans-serif;
+  background:var(--bg);
+  color:var(--ink);
+  -webkit-font-smoothing:antialiased;
+}
+
+/* ── NAV ── */
+nav {
+  position:fixed; top:0; left:0; right:0; z-index:200;
+  height:72px;
+  display:flex; align-items:center; justify-content:space-between;
+  padding:0 56px;
+  background:var(--white);
+  border-bottom:1px solid var(--rule);
+}
+.nav-brand {
+  display:flex; align-items:center;
+  text-decoration:none;
+}
+.nav-brand img {
+  height:48px; width:auto; display:block;
+}
+.nav-links {
+  display:flex; gap:36px; list-style:none;
+}
+.nav-links a {
+  font-size:11px; font-weight:500; letter-spacing:.8px;
+  text-transform:uppercase; color:var(--muted);
+  text-decoration:none; transition:color .2s;
+}
+.nav-links a:hover { color:var(--ink); }
+.nav-links .cta a {
+  color:var(--maroon); font-weight:600;
+}
+
+/* ── HERO ── */
+#hero {
+  min-height:100vh; padding-top:72px;
+  display:grid; grid-template-columns:1fr 1fr;
+  align-items:center;
+  background:var(--white);
+  overflow:hidden;
+}
+.hero-text {
+  padding:80px 56px 80px 80px;
+}
+.hero-tag {
+  display:inline-flex; align-items:center; gap:10px;
+  font-size:10px; font-weight:600; letter-spacing:2px;
+  text-transform:uppercase; color:var(--gold);
+  margin-bottom:28px;
+}
+.hero-tag::before {
+  content:''; display:block; width:28px; height:1px; background:var(--gold);
+}
+.hero-h1 {
+  font-size:clamp(48px,5vw,80px);
+  font-weight:800; line-height:1.0;
+  letter-spacing:-2px; color:var(--ink);
+  margin-bottom:24px; text-wrap:pretty;
+}
+.hero-h1 .accent { color:var(--maroon); }
+.hero-p {
+  font-size:16px; font-weight:300; line-height:1.75;
+  color:var(--muted); max-width:440px; margin-bottom:44px;
+}
+.hero-btns { display:flex; gap:14px; align-items:center; }
+.btn-solid {
+  background:var(--maroon); color:var(--white);
+  font-size:11px; font-weight:700; letter-spacing:1.5px;
+  text-transform:uppercase; padding:14px 30px;
+  text-decoration:none; transition:background .2s;
+  display:inline-block; font-family:'Sora',sans-serif;
+  border:none; cursor:pointer;
+}
+.btn-solid:hover { background:var(--maroon2); }
+.btn-text {
+  font-size:11px; font-weight:600; letter-spacing:1px;
+  text-transform:uppercase; color:var(--muted);
+  text-decoration:none; border-bottom:1px solid var(--rule);
+  padding-bottom:2px; transition:all .2s;
+}
+.btn-text:hover { color:var(--ink); border-color:var(--ink); }
+
+.hero-canvas-wrap {
+  height:100%; min-height:calc(100vh - 72px);
+  display:flex; align-items:center; justify-content:center;
+  background:var(--white);
+  position:relative; overflow:hidden;
+}
+.hero-crest-img {
+  width:100%;
+  height:100%;
+  min-height:calc(100vh - 72px);
+  object-fit:cover;
+  object-position:center top;
+  display:block;
+}
+
+/* ── STATS ── */
+.stats-strip {
+  display:grid; grid-template-columns:repeat(4,1fr);
+  background:var(--maroon);
+}
+.stat-block {
+  padding:36px 48px;
+  border-right:1px solid rgba(255,255,255,.08);
+}
+.stat-block:last-child { border:none; }
+.stat-n {
+  font-size:52px; font-weight:800; color:var(--white);
+  letter-spacing:-2px; line-height:1;
+}
+.stat-l {
+  font-size:10px; font-weight:500; letter-spacing:1.5px;
+  text-transform:uppercase; color:rgba(255,255,255,.4);
+  margin-top:6px;
+}
+
+/* ── SECTION SHARED ── */
+.section {
+  padding:100px 80px;
+  max-width:1280px; margin:0 auto;
+}
+.section-full { padding:100px 80px; }
+
+.eyebrow {
+  font-size:10px; font-weight:600; letter-spacing:2.5px;
+  text-transform:uppercase; color:var(--gold); display:block;
+  margin-bottom:16px;
+}
+.section-h {
+  font-size:clamp(34px,3.5vw,52px);
+  font-weight:800; letter-spacing:-1.5px; line-height:1.1;
+  color:var(--ink);
+}
+.section-h.light { color:var(--white); }
+.section-p {
+  font-size:15px; font-weight:300; line-height:1.8;
+  color:var(--muted);
+}
+.rule { width:100%; height:1px; background:var(--rule); }
+
+/* ── ABOUT ── */
+#about .section {
+  display:grid; grid-template-columns:1fr 1fr; gap:100px; align-items:center;
+}
+.about-photo {
+  width:100%; aspect-ratio:4/3; overflow:hidden;
+  background:var(--rule);
+}
+.about-photo img {
+  width:100%; height:100%; object-fit:cover;
+  object-position:center 25%; filter:grayscale(15%);
+}
+.about-body p {
+  font-size:16px; font-weight:300; line-height:1.85;
+  color:#444; margin-bottom:18px;
+}
+.about-body p strong { font-weight:600; color:var(--ink); }
+
+/* ── MISSION ── */
+#mission { background:var(--white); }
+#mission .section {
+  display:grid; grid-template-columns:380px 1fr; gap:100px;
+}
+.mv-card {
+  padding:32px 0; border-bottom:1px solid var(--rule);
+}
+.mv-card:first-child { padding-top:0; border-top:1px solid var(--rule); }
+.mv-card h3 {
+  font-size:15px; font-weight:700; color:var(--maroon);
+  letter-spacing:-.3px; margin-bottom:12px;
+}
+.mv-card p, .mv-card li {
+  font-size:14px; font-weight:300; line-height:1.8; color:#666;
+}
+.mv-card ul { list-style:none; padding:0; }
+.mv-card li { padding:5px 0 5px 16px; position:relative; }
+.mv-card li::before {
+  content:'—'; position:absolute; left:0;
+  color:var(--gold); font-size:11px;
+}
+
+/* ── PROGRAMME ── */
+#programme { background:var(--bg); }
+#programme .section {
+  display:grid; grid-template-columns:300px 1fr; gap:100px; align-items:start;
+}
+.prog-list { padding-top:0; }
+.prog-row {
+  display:grid; grid-template-columns:56px 1fr; gap:24px;
+  padding:24px 0; border-bottom:1px solid var(--rule);
+  align-items:baseline; transition:background .15s;
+}
+.prog-row:first-child { padding-top:0; border-top:1px solid var(--rule); }
+.prog-n {
+  font-size:11px; font-weight:600; color:rgba(0,0,0,.15);
+  letter-spacing:1px;
+}
+.prog-name {
+  font-size:17px; font-weight:600; color:var(--ink);
+  letter-spacing:-.3px; margin-bottom:4px;
+}
+.prog-desc {
+  font-size:13px; font-weight:300; color:#888; line-height:1.6;
+}
+
+/* ── SCOUTING ── */
+#scouting { background:var(--white); }
+#scouting .section {}
+.scout-head { margin-bottom:48px; }
+.scout-grid {
+  display:grid; grid-template-columns:1fr 1fr 1fr 1fr;
+  border-top:2px solid var(--ink);
+}
+.sg-col-head {
+  font-size:9px; font-weight:700; letter-spacing:2px;
+  text-transform:uppercase; color:var(--muted);
+  padding:12px 0 16px; border-bottom:1px solid var(--rule);
+  padding-right:24px;
+}
+.sg-cell {
+  padding:18px 24px 18px 0;
+  font-size:14px; font-weight:300; color:var(--ink);
+  border-bottom:1px solid var(--rule); line-height:1.4;
+}
+.sg-cell.stage {
+  font-size:16px; font-weight:600; color:var(--maroon);
+  letter-spacing:-.2px;
+}
+
+/* ── PROJECT ── */
+#project { background:var(--ink); }
+.proj-crest {
+  width:80px;
+  height:auto;
+  opacity:0.6;
+  margin-top:32px;
+  display:block;
+}
+#project .section-full {
+  max-width:1280px; margin:0 auto; padding:100px 80px;
+  display:grid; grid-template-columns:1fr 1fr; gap:100px; align-items:center;
+}
+#project .section-h { color:var(--white); }
+#project .section-p { color:rgba(255,255,255,.4); margin-top:20px; margin-bottom:14px; }
+.proj-grid {
+  display:grid; grid-template-columns:1fr 1fr; gap:2px;
+  background:rgba(255,255,255,.05);
+}
+.proj-cell {
+  background:var(--ink); padding:40px 36px;
+  transition:background .2s;
+}
+.proj-cell:hover { background:rgba(255,255,255,.03); }
+.proj-n {
+  font-size:64px; font-weight:800; color:var(--white);
+  letter-spacing:-3px; line-height:1; margin-bottom:8px;
+}
+.proj-l {
+  font-size:10px; font-weight:500; letter-spacing:1.5px;
+  text-transform:uppercase; color:rgba(255,255,255,.3);
+}
+
+/* ── GALLERY ── */
+#gallery { background:var(--bg); }
+#gallery .section {}
+.gallery-head {
+  display:flex; justify-content:space-between; align-items:baseline;
+  border-bottom:1px solid var(--rule); padding-bottom:18px; margin-bottom:32px;
+}
+.gallery-head h2 {
+  font-size:32px; font-weight:800; letter-spacing:-1px; color:var(--ink);
+}
+.gallery-head span {
+  font-size:10px; font-weight:500; letter-spacing:2px;
+  text-transform:uppercase; color:var(--muted);
+}
+.gallery-grid {
+  display:grid; grid-template-columns:2fr 1fr 1fr;
+  grid-template-rows:300px 200px; gap:4px;
+}
+.g-cell { overflow:hidden; background:var(--rule); }
+.g-cell.main { grid-row:span 2; }
+.g-cell img {
+  width:100%; height:100%; object-fit:cover;
+  filter:grayscale(10%);
+  transition:transform .5s, filter .4s;
+}
+.g-cell:hover img { transform:scale(1.04); filter:none; }
+.g-ph {
+  width:100%; height:100%;
+  display:flex; align-items:center; justify-content:center;
+  font-size:9px; letter-spacing:3px; text-transform:uppercase;
+  color:rgba(0,0,0,.2); background:#EFEFEF;
+}
+.gallery-note {
+  margin-top:16px; font-size:12px; font-weight:300;
+  font-style:italic; color:rgba(0,0,0,.3);
+}
+
+/* ── MATCHES ── */
+#matches { background:var(--white); }
+#matches .section {}
+.matches-head { margin-bottom:48px; }
+.matches-cols {
+  display:grid; grid-template-columns:1fr 1fr; gap:64px;
+}
+.mc-group-lbl {
+  font-size:9px; font-weight:700; letter-spacing:2.5px;
+  text-transform:uppercase; color:var(--muted);
+  padding-bottom:12px; border-bottom:1px solid var(--rule);
+  margin-bottom:0;
+}
+.match-row {
+  display:grid; grid-template-columns:1fr 80px 1fr;
+  align-items:center; gap:12px;
+  padding:20px 0; border-bottom:1px solid var(--rule);
+}
+.mr-team { }
+.mr-home { text-align:right; }
+.mr-away { text-align:left; }
+.mr-name {
+  font-size:14px; font-weight:600; color:var(--ink);
+  letter-spacing:-.2px;
+}
+.mr-center { text-align:center; }
+.mr-score {
+  font-size:22px; font-weight:800; color:var(--maroon);
+  letter-spacing:-1px; display:block; line-height:1;
+}
+.mr-date {
+  font-size:10px; font-weight:400; color:var(--muted);
+  display:block; margin-top:3px;
+}
+.mr-comp {
+  font-size:9px; font-weight:400; color:rgba(0,0,0,.3); display:block;
+}
+.mr-tbd {
+  font-size:9px; font-weight:700; letter-spacing:2px;
+  text-transform:uppercase; color:var(--gold); display:block;
+}
+.match-note {
+  font-size:11px; font-weight:300; font-style:italic;
+  color:rgba(0,0,0,.25); margin-top:14px;
+}
+
+/* ── NEWS ── */
+#news { background:var(--bg); }
+#news .section {}
+.news-head {
+  display:flex; justify-content:space-between; align-items:baseline;
+  border-bottom:1px solid var(--rule); padding-bottom:18px; margin-bottom:32px;
+}
+.news-head h2 {
+  font-size:32px; font-weight:800; letter-spacing:-1px; color:var(--ink);
+}
+.news-head span {
+  font-size:10px; font-weight:500; letter-spacing:2px;
+  text-transform:uppercase; color:var(--muted);
+}
+.news-grid {
+  display:grid; grid-template-columns:2fr 1fr 1fr; gap:28px;
+}
+.nc { }
+.nc-img {
+  width:100%; aspect-ratio:3/2; overflow:hidden;
+  background:#EBEBEB; margin-bottom:16px;
+}
+.nc.big .nc-img { aspect-ratio:16/9; margin-bottom:20px; }
+.nc-img img {
+  width:100%; height:100%; object-fit:cover;
+  transition:transform .5s, filter .3s;
+  filter:grayscale(10%);
+}
+.nc:hover .nc-img img { transform:scale(1.04); filter:none; }
+.nc-ph {
+  width:100%; height:100%;
+  display:flex; align-items:center; justify-content:center;
+  font-size:9px; letter-spacing:3px; text-transform:uppercase;
+  color:rgba(0,0,0,.2); background:#EBEBEB;
+}
+.nc-tag {
+  font-size:9px; font-weight:700; letter-spacing:2px;
+  text-transform:uppercase; color:var(--gold); margin-bottom:8px;
+}
+.nc-title {
+  font-size:16px; font-weight:700; color:var(--ink);
+  letter-spacing:-.3px; line-height:1.3; margin-bottom:10px;
+}
+.nc.big .nc-title { font-size:22px; }
+.nc-excerpt {
+  font-size:13px; font-weight:300; color:#888; line-height:1.65;
+}
+.nc-date {
+  font-size:11px; font-weight:300; color:rgba(0,0,0,.28); margin-top:12px;
+}
+
+/* ── PARTNER ── */
+#partner { background:var(--white); }
+#partner .section {
+  display:grid; grid-template-columns:1fr 1fr; gap:100px; align-items:start;
+}
+.partner-intro h2 { margin-bottom:20px; }
+.partner-intro p {
+  font-size:15px; font-weight:300; color:var(--muted); line-height:1.8;
+}
+.pform { display:flex; flex-direction:column; }
+.pf-row {
+  padding:16px 0; border-bottom:1px solid var(--rule);
+  transition:border-color .2s;
+}
+.pf-row:focus-within { border-color:var(--maroon); }
+.pf-row label {
+  display:block; font-size:9px; font-weight:600;
+  letter-spacing:2px; text-transform:uppercase;
+  color:rgba(0,0,0,.3); margin-bottom:6px;
+}
+.pf-row input, .pf-row select, .pf-row textarea {
+  width:100%; border:none; outline:none; background:transparent;
+  font-family:'Sora',sans-serif; font-size:15px; font-weight:400;
+  color:var(--ink);
+}
+.pf-row input::placeholder, .pf-row textarea::placeholder { color:rgba(0,0,0,.2); }
+.pf-row select { cursor:pointer; }
+.pf-row textarea { height:72px; resize:none; }
+.pf-submit {
+  margin-top:28px; align-self:flex-start;
+  background:var(--maroon); color:var(--white);
+  font-family:'Sora',sans-serif; font-size:11px; font-weight:700;
+  letter-spacing:1.5px; text-transform:uppercase;
+  padding:14px 32px; border:none; cursor:pointer; transition:background .2s;
+}
+.pf-submit:hover { background:var(--maroon2); }
+
+/* ── CONTACT ── */
+#contact { background:var(--bg); }
+#contact .section {
+  display:grid; grid-template-columns:1fr 1fr; gap:100px;
+}
+.contact-left h2 { margin-bottom:40px; }
+.cd {
+  padding:18px 0; border-bottom:1px solid var(--rule);
+}
+.cd:first-of-type { border-top:1px solid var(--rule); }
+.cd-lbl {
+  font-size:9px; font-weight:700; letter-spacing:2px;
+  text-transform:uppercase; color:var(--gold); margin-bottom:6px;
+}
+.cd a, .cd p {
+  font-size:15px; font-weight:300; color:var(--ink);
+  text-decoration:none; line-height:1.6; transition:color .2s;
+}
+.cd a:hover { color:var(--maroon); }
+.social-row { display:flex; gap:20px; margin-top:28px; }
+.soc {
+  font-size:10px; font-weight:700; letter-spacing:1.5px;
+  text-transform:uppercase; color:var(--ink); text-decoration:none;
+  border-bottom:1px solid var(--rule); padding-bottom:3px;
+  transition:border-color .2s, color .2s;
+}
+.soc:hover { color:var(--maroon); border-color:var(--maroon); }
+.contact-right blockquote {
+  font-size:clamp(24px,2.5vw,34px); font-weight:300; line-height:1.5;
+  color:var(--ink); margin-bottom:24px; letter-spacing:-.5px;
+}
+.contact-right p {
+  font-size:14px; font-weight:300; color:var(--muted); line-height:1.8;
+}
+
+/* ── FOOTER ── */
+footer {
+  background:var(--white); border-top:1px solid var(--rule);
+  padding:24px 80px;
+  display:flex; align-items:center; justify-content:space-between;
+}
+.footer-crest {
+  height:36px; width:auto;
+}
+.footer-motto {
+  font-size:13px; font-weight:300; font-style:italic; color:var(--muted);
+}
+.footer-copy {
+  font-size:10px; font-weight:500; letter-spacing:.5px; color:rgba(0,0,0,.25);
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width:960px) {
+  nav { padding:0 24px; }
+  .nav-links { display:none; }
+  #hero { grid-template-columns:1fr; min-height:auto; }
+  .hero-text { padding:56px 32px; }
+  .hero-canvas-wrap { min-height:360px; }
+  .stats-strip { grid-template-columns:1fr 1fr; }
+  .section, #project .section-full { padding:72px 32px; }
+  #about .section, #mission .section, #programme .section,
+  #project .section-full, #partner .section, #contact .section { grid-template-columns:1fr; gap:48px; }
+  .matches-cols { grid-template-columns:1fr; gap:48px; }
+  .news-grid { grid-template-columns:1fr; }
+  .gallery-grid { grid-template-columns:1fr 1fr; grid-template-rows:auto; }
+  .g-cell.main { grid-row:span 1; }
+  .scout-grid { grid-template-columns:1fr 1fr; }
+  footer { flex-direction:column; gap:12px; padding:20px 32px; text-align:center; }
+  .footer-crest { height:28px; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#hero" class="nav-brand">
+    <img src="uploads/scb%20fd%20black%20logo%202.png" alt="Sporting Club Baçaim Foundation">
+  </a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#mission">Mission</a></li>
+    <li><a href="#programme">Programme</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#matches">Matches</a></li>
+    <li><a href="#news">News</a></li>
+    <li class="cta"><a href="#partner">Partner With Us</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-text">
+    <div class="hero-tag">Sporting Club Baçaim Foundation · Est. 2021</div>
+    <h1 class="hero-h1">Breaking<br>barriers.<br>Building<br><span class="accent">champions.</span></h1>
+    <p class="hero-p">We scout talented girls from underprivileged backgrounds and give them professional training, support, and the opportunity to build a career in football — completely free of cost.</p>
+    <div class="hero-btns">
+      <a href="#programme" class="btn-solid">Our Programme</a>
+      <a href="#partner" class="btn-text">Partner With Us</a>
+    </div>
+  </div>
+  <div class="hero-canvas-wrap">
+    <img src="uploads/untitled-design.png" alt="SCB Foundation Players" class="hero-crest-img">
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-strip">
+  <div class="stat-block">
+    <div class="stat-n">2021</div>
+    <div class="stat-l">Founded</div>
+  </div>
+  <div class="stat-block">
+    <div class="stat-n">5</div>
+    <div class="stat-l">Training days / week</div>
+  </div>
+  <div class="stat-block">
+    <div class="stat-n">20</div>
+    <div class="stat-l">Girls in programme</div>
+  </div>
+  <div class="stat-block">
+    <div class="stat-n">0</div>
+    <div class="stat-l">Cost to girls</div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about" style="background:var(--bg)">
+  <div class="section">
+    <div class="about-photo">
+      <img src="uploads/mg-1509.jpg" alt="SCB Foundation Team">
+    </div>
+    <div class="about-body">
+      <span class="eyebrow">Who We Are</span>
+      <h2 class="section-h" style="margin-bottom:28px">Sporting Club<br>Baçaim Foundation</h2>
+      <p>Sporting Club Baçaim Foundation was formed in 2021 with the vision of <strong>empowering girls through a global sport like football.</strong></p>
+      <p>Our aim is to scout talented football girls from economically weaker sections with the help of our coaches and other organizations and help them pursue football as a profession and help them become <strong>financially independent.</strong></p>
+    </div>
+  </div>
+</section>
+
+<div class="rule"></div>
+
+<!-- MISSION -->
+<section id="mission">
+  <div class="section">
+    <div>
+      <span class="eyebrow">What Drives Us</span>
+      <h2 class="section-h" style="margin-bottom:20px">Mission &amp;<br>Vision</h2>
+      <p class="section-p">Not just creating footballers — building strong, confident and independent women.</p>
+    </div>
+    <div>
+      <div class="mv-card">
+        <h3>Vision</h3>
+        <p>Strong, confident and independent women — using football to break barriers, challenge norms, and carve a path for themselves.</p>
+      </div>
+      <div class="mv-card">
+        <h3>Mission</h3>
+        <ul>
+          <li>Make the game of football accessible, free of cost, to each and every girl who wishes to pursue the sport</li>
+          <li>Empower girls from underprivileged and lower strata of our society by making football a career</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="rule"></div>
+
+<!-- PROGRAMME -->
+<section id="programme">
+  <div class="section">
+    <div>
+      <span class="eyebrow">What We Offer</span>
+      <h2 class="section-h" style="margin-bottom:20px">Our<br>Programme</h2>
+      <p class="section-p">Holistic support beyond the pitch — training, nutrition, academics, and finances.</p>
+    </div>
+    <div class="prog-list">
+      <div class="prog-row">
+        <span class="prog-n">01</span>
+        <div>
+          <div class="prog-name">Training</div>
+          <div class="prog-desc">Individual and team sessions 5 days a week with professional coaches.</div>
+        </div>
+      </div>
+      <div class="prog-row">
+        <span class="prog-n">02</span>
+        <div>
+          <div class="prog-name">Competitive Exposure</div>
+          <div class="prog-desc">Friendly matches, district and state level leagues for continuous growth.</div>
+        </div>
+      </div>
+      <div class="prog-row">
+        <span class="prog-n">03</span>
+        <div>
+          <div class="prog-name">Nutrition &amp; Health</div>
+          <div class="prog-desc">Dedicated guidance to keep every girl performing at her best.</div>
+        </div>
+      </div>
+      <div class="prog-row">
+        <span class="prog-n">04</span>
+        <div>
+          <div class="prog-name">Academic Support</div>
+          <div class="prog-desc">Studies and football going hand in hand — both matter equally.</div>
+        </div>
+      </div>
+      <div class="prog-row">
+        <span class="prog-n">05</span>
+        <div>
+          <div class="prog-name">Financial Support</div>
+          <div class="prog-desc">Travel and gear covered — no girl ever misses training due to finances.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SCOUTING -->
+<section id="scouting" style="background:var(--white)">
+  <div class="section">
+    <div class="scout-head">
+      <span class="eyebrow">How We Scout</span>
+      <h2 class="section-h">What We Do</h2>
+    </div>
+    <div class="scout-grid">
+      <div class="sg-col-head">Stage</div>
+      <div class="sg-col-head">Who</div>
+      <div class="sg-col-head">How</div>
+      <div class="sg-col-head">Outcome</div>
+      <div class="sg-cell stage">Scouting</div>
+      <div class="sg-cell">Girls aged 12–15</div>
+      <div class="sg-cell">Coaches &amp; partner orgs</div>
+      <div class="sg-cell">Identified talent</div>
+      <div class="sg-cell stage">Selection</div>
+      <div class="sg-cell">Top prospects</div>
+      <div class="sg-cell">Trial &amp; assessment</div>
+      <div class="sg-cell">Programme enrolment</div>
+      <div class="sg-cell stage">Induction</div>
+      <div class="sg-cell">Selected girls</div>
+      <div class="sg-cell">Orientation &amp; onboarding</div>
+      <div class="sg-cell">Full training begins</div>
+      <div class="sg-cell stage">Development</div>
+      <div class="sg-cell">All programme members</div>
+      <div class="sg-cell">Training, matches, mentoring</div>
+      <div class="sg-cell">Skilled, confident players</div>
+      <div class="sg-cell stage">Placement</div>
+      <div class="sg-cell">Programme graduates</div>
+      <div class="sg-cell">Professional clubs &amp; contracts</div>
+      <div class="sg-cell">Professional footballers</div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECT -->
+<section id="project">
+  <div class="section-full">
+    <div>
+      <span class="eyebrow">Our New Initiative</span>
+      <h2 class="section-h light">The 5-Year<br>Development Project</h2>
+      <p class="section-p">20 girls between 12–15 scouted and supported for 5 years — professional coaches, facilities, competitive football, nutrition, and full financial support.</p>
+      <p class="section-p">On merit, top graduates join Sporting Club Baçaim (Senior Women's) or are placed at professional clubs with secured contracts.</p>
+      <img src="uploads/scb%20fd%20white%20logo.png" alt="SCB Foundation" class="proj-crest">
+    </div>
+    <div class="proj-grid">
+      <div class="proj-cell">
+        <div class="proj-n">20</div>
+        <div class="proj-l">Girls Scouted</div>
+      </div>
+      <div class="proj-cell">
+        <div class="proj-n">5</div>
+        <div class="proj-l">Years of Support</div>
+      </div>
+      <div class="proj-cell">
+        <div class="proj-n">12–15</div>
+        <div class="proj-l">Age Group</div>
+      </div>
+      <div class="proj-cell">
+        <div class="proj-n">0</div>
+        <div class="proj-l">Cost to Girls</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+  <div class="section">
+    <div class="gallery-head">
+      <h2>Gallery</h2>
+      <span>Moments from the field</span>
+    </div>
+    <div class="gallery-grid">
+      <div class="g-cell main"><img src="uploads/mg-1677.jpg" alt="SCB Foundation Players Celebrating"></div>
+      <div class="g-cell"><img src="uploads/mg-8929.jpg" alt="Team Huddle"></div>
+      <div class="g-cell"><img src="uploads/match-action.jpg" alt="Match Action"></div>
+      <div class="g-cell"><img src="uploads/match-celebration.jpg" alt="Goal Celebration"></div>
+      <div class="g-cell"><img src="uploads/match-training.jpg" alt="Training Session"></div>
+    </div>
+    <p class="gallery-note">More photos added throughout the season. Follow us on Instagram for the latest.</p>
+  </div>
+</section>
+
+<!-- MATCHES -->
+<section id="matches">
+  <div class="section">
+    <div class="matches-head">
+      <span class="eyebrow">On The Pitch</span>
+      <h2 class="section-h">Match Results &amp; Fixtures</h2>
+    </div>
+    <div class="matches-cols">
+      <div>
+        <div class="mc-group-lbl">Recent Results</div>
+        <div class="match-row">
+          <div class="mr-team mr-home"><span class="mr-name">SC Baçaim</span></div>
+          <div class="mr-center">
+            <span class="mr-score">—</span>
+            <span class="mr-date">14 Apr</span>
+            <span class="mr-comp">District League</span>
+          </div>
+          <div class="mr-team mr-away"><span class="mr-name">TBD</span></div>
+        </div>
+        <div class="match-row">
+          <div class="mr-team mr-home"><span class="mr-name">SC Baçaim</span></div>
+          <div class="mr-center">
+            <span class="mr-score">—</span>
+            <span class="mr-date">07 Apr</span>
+            <span class="mr-comp">Friendly</span>
+          </div>
+          <div class="mr-team mr-away"><span class="mr-name">TBD</span></div>
+        </div>
+        <p class="match-note">Results updated after each match.</p>
+      </div>
+      <div>
+        <div class="mc-group-lbl">Upcoming Fixtures</div>
+        <div class="match-row">
+          <div class="mr-team mr-home"><span class="mr-name">SC Baçaim</span></div>
+          <div class="mr-center">
+            <span class="mr-tbd">Upcoming</span>
+            <span class="mr-date">28 Apr</span>
+            <span class="mr-comp">District League</span>
+          </div>
+          <div class="mr-team mr-away"><span class="mr-name">TBD</span></div>
+        </div>
+        <div class="match-row">
+          <div class="mr-team mr-home"><span class="mr-name">SC Baçaim</span></div>
+          <div class="mr-center">
+            <span class="mr-tbd">Upcoming</span>
+            <span class="mr-date">05 May</span>
+            <span class="mr-comp">State League</span>
+          </div>
+          <div class="mr-team mr-away"><span class="mr-name">TBD</span></div>
+        </div>
+        <p class="match-note">Fixtures subject to change.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NEWS -->
+<section id="news">
+  <div class="section">
+    <div class="news-head">
+      <h2>News</h2>
+      <span>Latest Updates</span>
+    </div>
+    <div class="news-grid">
+      <div class="nc big">
+        <div class="nc-img"><img src="uploads/photos-1776787642621.jpeg" alt="Foundation News"></div>
+        <div class="nc-tag">Foundation</div>
+        <h3 class="nc-title">SCB Foundation Launches New 5-Year Development Project</h3>
+        <p class="nc-excerpt">20 girls between 12–15 will be scouted and supported through a five-year programme designed to produce professional players.</p>
+        <div class="nc-date">April 2026</div>
+      </div>
+      <div class="nc">
+        <div class="nc-img"><img src="uploads/player-solo.jpg" alt="Player Training"></div>
+        <div class="nc-tag">Programme</div>
+        <h3 class="nc-title">Training Underway — 5 Days a Week</h3>
+        <p class="nc-excerpt">Our girls are back on the pitch with professional coaches running sessions five days a week.</p>
+        <div class="nc-date">March 2026</div>
+      </div>
+      <div class="nc">
+        <div class="nc-img"><img src="uploads/match-training.jpg" alt="Scouting Session"></div>
+        <div class="nc-tag">Community</div>
+        <h3 class="nc-title">Scouting Drive Across Underprivileged Communities</h3>
+        <p class="nc-excerpt">Actively scouting talented girls from economically weaker sections in partnership with local organisations.</p>
+        <div class="nc-date">February 2026</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PARTNER -->
+<section id="partner">
+  <div class="section">
+    <div class="partner-intro">
+      <span class="eyebrow">Join Our Mission</span>
+      <h2 class="section-h">Partner<br>With Us</h2>
+      <p>Your support gives more girls the chance to build a future through football. Whether through sponsorship, equipment, facilities, or expertise — every partnership makes a real difference.</p>
+    </div>
+    <form class="pform" onsubmit="event.preventDefault(); alert('Thank you — we will be in touch shortly.');">
+      <div class="pf-row">
+        <label>Company / Organisation Name</label>
+        <input type="text" placeholder="Acme Corp">
+      </div>
+      <div class="pf-row">
+        <label>Contact Name</label>
+        <input type="text" placeholder="Your full name">
+      </div>
+      <div class="pf-row">
+        <label>Email Address</label>
+        <input type="email" placeholder="you@company.com">
+      </div>
+      <div class="pf-row">
+        <label>Phone Number</label>
+        <input type="tel" placeholder="+91 00000 00000">
+      </div>
+      <div class="pf-row">
+        <label>How Would You Like to Partner?</label>
+        <select>
+          <option value="" disabled selected>Select an option</option>
+          <option>Financial Sponsorship</option>
+          <option>Equipment &amp; Gear</option>
+          <option>Training Facilities</option>
+          <option>Nutrition &amp; Health Support</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <div class="pf-row">
+        <label>Message</label>
+        <textarea placeholder="Tell us how you'd like to help…"></textarea>
+      </div>
+      <button type="submit" class="pf-submit">Partner With Us →</button>
+    </form>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section">
+    <div class="contact-left">
+      <span class="eyebrow">Get In Touch</span>
+      <h2 class="section-h">Contact Us</h2>
+      <div class="cd">
+        <div class="cd-lbl">Call Us</div>
+        <a href="tel:+919480016128">+91 94800 16128</a><br>
+        <a href="tel:+919867434065">+91 98674 34065</a>
+      </div>
+      <div class="cd">
+        <div class="cd-lbl">Email Us</div>
+        <a href="mailto:isabel.d@scbacaim.co.in">isabel.d@scbacaim.co.in</a>
+      </div>
+      <div class="cd">
+        <div class="cd-lbl">Location</div>
+        <p>Goa, India</p>
+      </div>
+      <div class="social-row">
+        <a href="https://instagram.com/scbacaim" target="_blank" class="soc">Instagram</a>
+      </div>
+    </div>
+    <div class="contact-right">
+      <blockquote>"We are not just creating footballers — we are building strong, confident and independent women."</blockquote>
+      <p>Whether you're a parent, a supporter, a potential partner, or a girl who wants to join our programme — we'd love to hear from you.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <img src="uploads/scb%20fd%20black%20logo.png" alt="SCB" class="footer-crest">
+  <div class="footer-motto">"Keep The Dream Alive"</div>
+  <div class="footer-copy">© 2026 Sporting Club Baçaim Foundation</div>
+</footer>
+
+
+
+<!-- Nav scroll highlight -->
+<script>
+const navAs = document.querySelectorAll('.nav-links a');
+const secs = document.querySelectorAll('section[id]');
+window.addEventListener('scroll', () => {
+  let cur = '';
+  secs.forEach(s => { if (window.scrollY >= s.offsetTop - 70) cur = s.id; });
+  navAs.forEach(a => {
+    const isCta = a.closest('.cta');
+    a.style.color = (a.getAttribute('href') === '#' + cur)
+      ? (isCta ? '#8a1c1c' : '#0D0D0D')
+      : (isCta ? '#6B1515' : '');
+  });
+});
+</script>
+
+</body>
+</html>
