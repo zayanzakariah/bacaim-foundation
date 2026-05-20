@@ -502,23 +502,85 @@ footer {
 }
 
 
+/* ── HAMBURGER ── */
+.nav-burger {
+  display:none;
+  flex-direction:column; justify-content:center; gap:5px;
+  width:36px; height:36px; padding:4px;
+  background:none; border:none; cursor:pointer;
+}
+.nav-burger span {
+  display:block; width:22px; height:2px;
+  background:var(--ink); border-radius:2px;
+  transition:transform .25s, opacity .25s;
+}
+.nav-burger.open span:nth-child(1) { transform:translateY(7px) rotate(45deg); }
+.nav-burger.open span:nth-child(2) { opacity:0; }
+.nav-burger.open span:nth-child(3) { transform:translateY(-7px) rotate(-45deg); }
+
 /* ── RESPONSIVE ── */
 @media (max-width:960px) {
-  nav { padding:0 24px; }
-  .nav-links { display:none; }
+  /* Nav */
+  nav { padding:0 20px; }
+  .nav-burger { display:flex; }
+  .nav-links {
+    display:none; flex-direction:column;
+    position:fixed; top:72px; left:0; right:0; bottom:0;
+    background:var(--white); overflow-y:auto;
+    border-top:1px solid var(--rule);
+    z-index:199;
+  }
+  .nav-links.open { display:flex; }
+  .nav-item { width:100%; border-bottom:1px solid var(--rule); }
+  .nav-item > a {
+    padding:18px 24px; font-size:13px; letter-spacing:.5px;
+    justify-content:space-between; text-transform:none; color:var(--ink);
+  }
+  .nav-item.cta > a { color:var(--maroon); }
+  .nav-chevron { width:6px; height:6px; margin-right:4px; }
+  .nav-dropdown {
+    position:static; opacity:1; visibility:visible;
+    transform:none; box-shadow:none;
+    border:none; padding:0; min-width:0;
+    background:var(--bg); display:none;
+  }
+  .nav-dropdown.open { display:block; }
+  .nav-dropdown li { border-top:1px solid var(--rule); }
+  .nav-dropdown a { padding:14px 32px; font-size:12px; color:var(--ink); }
+
+  /* Layout */
   #hero { grid-template-columns:1fr; min-height:auto; }
-  .hero-text { padding:56px 32px; }
-  .hero-canvas-wrap { min-height:360px; }
+  .hero-text { padding:56px 24px 48px; }
+  .hero-canvas-wrap { min-height:300px; }
+  .hero-h1 { font-size:clamp(36px,10vw,60px); }
+
   .stats-strip { grid-template-columns:1fr 1fr; }
-  .section, #project .section-full { padding:72px 32px; }
+  .stat-block { padding:24px 20px; }
+  .stat-n { font-size:36px; }
+
+  .section, #project .section-full { padding:64px 24px; }
+
   #about .section, #mission .section, #programme .section,
-  #project .section-full, #partner .section, #contact .section { grid-template-columns:1fr; gap:48px; }
+  #project .section-full, #support .section, #contact .section {
+    grid-template-columns:1fr; gap:40px;
+  }
+
   .obj-grid { grid-template-columns:1fr; }
-  .news-grid { grid-template-columns:1fr; }
+  .obj-card { padding:36px 24px; }
+  .obj-letter { font-size:56px; }
+
+  #purpose .section { padding:64px 24px; }
+  .purpose-quote { font-size:clamp(18px,5vw,26px); }
+
   .gallery-grid { grid-template-columns:1fr 1fr; grid-template-rows:auto; }
   .g-cell.main { grid-row:span 1; }
-  .scout-grid { grid-template-columns:1fr 1fr; }
-  footer { flex-direction:column; gap:12px; padding:20px 32px; text-align:center; }
+
+  .scout-grid-wrap { overflow-x:auto; -webkit-overflow-scrolling:touch; }
+  .scout-grid { min-width:600px; }
+
+  .proj-grid { grid-template-columns:1fr 1fr; }
+
+  footer { flex-direction:column; gap:12px; padding:20px 24px; text-align:center; }
   .footer-crest { height:28px; }
 }
 </style>
@@ -549,6 +611,9 @@ footer {
     <li class="nav-item cta"><a href="#support">Support Us</a></li>
     <li class="nav-item"><a href="#contact">Contact Us</a></li>
   </ul>
+  <button class="nav-burger" id="navBurger" aria-label="Open menu">
+    <span></span><span></span><span></span>
+  </button>
 </nav>
 
 <!-- HERO -->
@@ -720,7 +785,7 @@ footer {
       <span class="eyebrow">How We Scout</span>
       <h2 class="section-h">Our Process</h2>
     </div>
-    <div class="scout-grid">
+    <div class="scout-grid-wrap"><div class="scout-grid">
       <div class="sg-col-head">Stage</div>
       <div class="sg-col-head">Who</div>
       <div class="sg-col-head">How</div>
@@ -745,7 +810,7 @@ footer {
       <div class="sg-cell">Programme graduates</div>
       <div class="sg-cell">Professional clubs &amp; contracts</div>
       <div class="sg-cell">Professional footballers</div>
-    </div>
+    </div></div>
   </div>
 </section>
 
@@ -882,29 +947,64 @@ footer {
 
 
 
-<!-- Nav scroll highlight -->
 <script>
+// ── Mobile menu ──
+const burger = document.getElementById('navBurger');
+const navLinks = document.querySelector('.nav-links');
+
+burger.addEventListener('click', () => {
+  burger.classList.toggle('open');
+  navLinks.classList.toggle('open');
+});
+
+// Dropdown toggles — tap on mobile, hover handles desktop via CSS
+document.querySelectorAll('.nav-item > a').forEach(link => {
+  link.addEventListener('click', function(e) {
+    const dropdown = this.parentElement.querySelector('.nav-dropdown');
+    if (!dropdown) return;
+    if (window.innerWidth <= 960) {
+      e.preventDefault();
+      dropdown.classList.toggle('open');
+    }
+  });
+});
+
+// Close menu when a dropdown sub-link is tapped
+document.querySelectorAll('.nav-dropdown a').forEach(a => {
+  a.addEventListener('click', () => {
+    if (window.innerWidth <= 960) {
+      navLinks.classList.remove('open');
+      burger.classList.remove('open');
+      document.querySelectorAll('.nav-dropdown').forEach(d => d.classList.remove('open'));
+    }
+  });
+});
+
+// Close menu on nav CTA/Contact tap
+document.querySelectorAll('.nav-item.cta > a, .nav-item:last-child > a').forEach(a => {
+  a.addEventListener('click', () => {
+    navLinks.classList.remove('open');
+    burger.classList.remove('open');
+  });
+});
+
+// ── Scroll highlight (desktop) ──
 const topLinks = document.querySelectorAll('.nav-item > a');
 const secs = document.querySelectorAll('section[id]');
-
 const sectionToNav = {
-  'hero': 'home', 'about': 'home', 'purpose': 'home', 'objective': 'home', 'board': 'home', 'mission': 'home',
-  'programme': 'programmes', 'scouting': 'programmes', 'project': 'programmes',
-  'support': 'support',
-  'contact': 'contact',
-  'gallery': '', 'news': ''
+  'hero':'home','about':'home','purpose':'home','objective':'home','mission':'home',
+  'programme':'our','scouting':'our','project':'our',
+  'support':'support','contact':'contact','gallery':''
 };
-
 window.addEventListener('scroll', () => {
+  if (window.innerWidth <= 960) return;
   let cur = '';
   secs.forEach(s => { if (window.scrollY >= s.offsetTop - 100) cur = s.id; });
   const activeNav = sectionToNav[cur] || '';
   topLinks.forEach(a => {
-    const label = a.textContent.trim().toLowerCase().replace(/\s+.*/, '');
-    const isCta = a.closest('.cta');
-    if (isCta) return;
-    a.style.color = (label === activeNav || a.getAttribute('href') === '#' + cur)
-      ? '#0D0D0D' : '';
+    const label = a.textContent.trim().toLowerCase().slice(0,4);
+    if (a.closest('.cta')) return;
+    a.style.color = label === activeNav ? '#0D0D0D' : '';
   });
 });
 </script>
