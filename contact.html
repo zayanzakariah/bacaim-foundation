@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Contact Baçaim Foundation — reach out by phone, email, or follow us on Instagram. Based in Bandra and Vasai, Mumbai.">
+<title>Contact Us — Sporting Club Baçaim Foundation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@200;300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="contact">
+
+<!-- NAV -->
+<nav aria-label="Main navigation">
+  <a href="index.html" class="nav-brand">
+    <img src="uploads/scb%20fd%20black%20logo%202.png" alt="Sporting Club Baçaim Foundation home">
+  </a>
+  <ul class="nav-links" role="list">
+    <li class="nav-item" data-nav="home">
+      <a href="index.html">Home</a>
+    </li>
+    <li class="nav-item" data-nav="foundation">
+      <a href="foundation.html" aria-haspopup="true">Foundation <span class="nav-chevron" aria-hidden="true"></span></a>
+      <ul class="nav-dropdown" role="list">
+        <li><a href="foundation.html">About</a></li>
+        <li><a href="foundation.html#purpose">Purpose</a></li>
+        <li><a href="foundation.html#vision">Vision</a></li>
+        <li><a href="foundation.html#mission">Mission</a></li>
+      </ul>
+    </li>
+    <li class="nav-item" data-nav="programme"><a href="programme.html">The Programme</a></li>
+    <li class="nav-item cta" data-nav="support"><a href="support.html">Support Us</a></li>
+    <li class="nav-item" data-nav="contact"><a href="contact.html">Contact Us</a></li>
+  </ul>
+  <button class="nav-burger" id="navBurger" aria-label="Open menu" aria-expanded="false">
+    <span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span>
+  </button>
+</nav>
+
+<main>
+  <!-- PAGE HEADER -->
+  <div class="page-header">
+    <div class="page-header-inner">
+      <span class="page-eyebrow">Get In Touch</span>
+      <h1 class="page-title">Contact<br>Us</h1>
+    </div>
+  </div>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="section">
+      <div class="contact-left">
+        <span class="eyebrow">Reach Out</span>
+        <h2 class="section-h">We'd Love to<br>Hear From You</h2>
+        <div class="cd">
+          <div class="cd-lbl">Call Us</div>
+          <a href="tel:+919480016128">+91 94800 16128</a><br>
+          <a href="tel:+919867434065">+91 98674 34065</a>
+        </div>
+        <div class="cd">
+          <div class="cd-lbl">Email Us</div>
+          <!-- TODO: update email address -->
+          <a href="mailto:isabel.d@scbacaim.co.in">isabel.d@scbacaim.co.in</a>
+        </div>
+        <div class="cd">
+          <div class="cd-lbl">Location</div>
+          <p>Bandra &amp; Vasai, Mumbai</p>
+        </div>
+        <div class="social-row">
+          <a href="https://instagram.com/scbacaim" target="_blank" rel="noopener noreferrer" class="soc">Instagram</a>
+        </div>
+      </div>
+      <div class="contact-right">
+        <blockquote>"We are not just creating footballers — we are building strong, confident and independent women."</blockquote>
+        <p style="margin-bottom:36px">Whether you're a parent, a supporter, a potential partner, or a girl who wants to join our programme — we'd love to hear from you.</p>
+        <form class="pform" data-formspree="FORMSPREE_ID" novalidate>
+          <input type="hidden" name="_subject" value="General Enquiry — Baçaim Foundation">
+          <div class="pf-row">
+            <label for="c-name">Your Name <span style="color:var(--maroon)">*</span></label>
+            <input type="text" id="c-name" name="name" placeholder="Full name" autocomplete="name" required>
+          </div>
+          <div class="pf-row">
+            <label for="c-email">Email Address <span style="color:var(--maroon)">*</span></label>
+            <input type="email" id="c-email" name="email" placeholder="you@example.com" autocomplete="email" required>
+          </div>
+          <div class="pf-row">
+            <label for="c-message">Message <span style="color:var(--maroon)">*</span></label>
+            <textarea id="c-message" name="message" placeholder="What would you like to say?" required></textarea>
+          </div>
+          <button type="submit" class="pf-submit">Send Message →</button>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <img src="uploads/scb%20fd%20black%20logo.png" alt="Sporting Club Baçaim Foundation" class="footer-crest" loading="lazy">
+  <div class="footer-motto">"Keep The Dream Alive"</div>
+  <div class="footer-copy">© 2026 Sporting Club Baçaim Foundation</div>
+</footer>
+
+<script src="nav.js"></script>
+<script src="forms.js"></script>
+</body>
+</html>
